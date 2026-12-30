@@ -2,7 +2,7 @@
    DATA WEBSITE NAIRITI GRHA
    Jika index.html ditaruh di folder utama, ubah IMG_BASE menjadi "img/"
    ========================================================= */
-const IMG_BASE = "../img/";
+const IMG_BASE = "img/";
 
 const HERO_PHOTO = {
   src: `${IMG_BASE}background.jpeg`,
