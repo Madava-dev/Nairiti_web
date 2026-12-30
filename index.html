@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nairiti Grha — Album Keluarga Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body class="intro-active">
+    <!-- =====================================================
+       CREDIT CREATOR ATAS TENGAH
+       ===================================================== -->
+    <div class="creator-credit" aria-label="Creator: Bhawana Madawa">
+      <div class="creator-avatar" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="32" height="32">
+          <rect width="64" height="64" fill="#1e293b" />
+          <!-- Tanduk & telinga maskot mini -->
+          <path
+            d="M18 22 C11 19, 10 11, 16 8 C17 14, 20 17, 23 19 Z"
+            fill="#fde68a"
+          />
+          <path
+            d="M46 22 C53 19, 54 11, 48 8 C47 14, 44 17, 41 19 Z"
+            fill="#fde68a"
+          />
+          <!-- Kepala -->
+          <ellipse
+            cx="32"
+            cy="30"
+            rx="15"
+            ry="13"
+            fill="#c2410c"
+            stroke="#7c2d12"
+            stroke-width="1.5"
+          />
+          <ellipse cx="32" cy="35" rx="9" ry="6" fill="#fde6c4" />
+          <circle cx="26.5" cy="28" r="2.2" fill="#1c0d07" />
+          <circle cx="27.2" cy="27.2" r="0.8" fill="#fff" />
+          <circle cx="37.5" cy="28" r="2.2" fill="#1c0d07" />
+          <circle cx="38.2" cy="27.2" r="0.8" fill="#fff" />
+          <path
+            d="M29 36.5 Q32 39 35 36.5"
+            stroke="#431407"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            fill="none"
+          />
+          <!-- Laptop mini -->
+          <rect
+            x="11"
+            y="46"
+            width="26"
+            height="14"
+            rx="2"
+            fill="#334155"
+            stroke="#94a3b8"
+            stroke-width="1.2"
+          />
+          <circle cx="24" cy="53" r="2" fill="#fbbf24" />
+          <!-- Cangkir kopi + uap -->
+          <rect
+            x="42"
+            y="48"
+            width="10"
+            height="10"
+            rx="2"
+            fill="#fef3c7"
+            stroke="#b45309"
+            stroke-width="1"
+          />
+          <path
+            d="M52 50 Q56 50 56 53 Q56 56 52 56"
+            fill="none"
+            stroke="#fef3c7"
+            stroke-width="1.6"
+          />
+          <path
+            class="coffee-steam"
+            d="M45 45 Q44 42 46 39"
+            fill="none"
+            stroke="#fde68a"
+            stroke-width="1.3"
+            stroke-linecap="round"
+          />
+          <path
+            class="coffee-steam steam-2"
+            d="M49 45 Q50 42 48 39"
+            fill="none"
+            stroke="#fde68a"
+            stroke-width="1.3"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+      <span class="creator-text">Creator= Bhawana Madawa</span>
+    </div>
+
+    <!-- =====================================================
+       LAYAR INTRO: PAPAN GANTUNG + MASKOT + FOTO 3D
+       ===================================================== -->
+    <div
+      id="mascotIntro"
+      class="mascot-intro"
+      role="dialog"
+      aria-label="Animasi pembuka Nairiti Grha"
+    >
+      <div class="intro-letterbox top" aria-hidden="true"></div>
+      <div class="intro-letterbox bottom" aria-hidden="true"></div>
+      <div class="intro-spotlight" aria-hidden="true"></div>
+
+      <!-- Lampu hias gantung -->
+      <div class="intro-garlands" aria-hidden="true">
+        <div class="garland-string left">
+          <span class="bulb"></span>
+          <span class="bulb"></span>
+          <span class="bulb"></span>
+          <span class="bulb"></span>
+          <span class="bulb"></span>
+          <span class="bulb"></span>
+        </div>
+        <div class="garland-string right">
+          <span class="bulb"></span>
+          <span class="bulb"></span>
+          <span class="bulb"></span>
+          <span class="bulb"></span>
+          <span class="bulb"></span>
+          <span class="bulb"></span>
+        </div>
+      </div>
+
+      <!-- Galeri Polaroid 3D melayang (diisi oleh JS) -->
+      <div
+        id="introPhotoGallery"
+        class="intro-photo-gallery"
+        aria-hidden="true"
+      ></div>
+
+      <!-- Canvas efek partikel & konfeti -->
+      <canvas
+        id="introFxCanvas"
+        class="intro-fx-canvas"
+        aria-hidden="true"
+      ></canvas>
+
+      <div class="intro-top-meta">
+        <span class="meta-dot"></span>
+        <span>Album Keluarga Digital</span>
+      </div>
+      <button id="skipIntroBtn" class="skip-intro-btn" type="button">
+        Lewati Intro →
+      </button>
+
+      <div id="introStage" class="intro-stage">
+        <!-- Papan nama gantung -->
+        <div class="intro-sign-wrap">
+          <div id="introSignBoard" class="intro-sign-board">
+            <div class="sign-rope left" aria-hidden="true"></div>
+            <div class="sign-rope right" aria-hidden="true"></div>
+            <div class="sign-ring left" aria-hidden="true"></div>
+            <div class="sign-ring right" aria-hidden="true"></div>
+            <div class="sign-tassel left" aria-hidden="true"></div>
+            <div class="sign-tassel right" aria-hidden="true"></div>
+
+            <span class="sign-ornament tl" aria-hidden="true"></span>
+            <span class="sign-ornament tr" aria-hidden="true"></span>
+            <span class="sign-ornament bl" aria-hidden="true"></span>
+            <span class="sign-ornament br" aria-hidden="true"></span>
+
+            <div class="sign-bulbs top" aria-hidden="true">
+              <span></span><span></span><span></span><span></span> <span></span
+              ><span></span><span></span><span></span>
+            </div>
+            <div class="sign-bulbs bottom" aria-hidden="true">
+              <span></span><span></span><span></span><span></span> <span></span
+              ><span></span><span></span><span></span>
+            </div>
+
+            <div class="sign-sheen" aria-hidden="true"></div>
+            <span class="sign-kicker">Selamat Datang di</span>
+            <h2 class="sign-title">Nairiti Grha</h2>
+            <p class="sign-subtitle">Album Keluarga Digital</p>
+          </div>
+        </div>
+
+        <!-- Zona lantai & maskot kerbau -->
+        <div class="intro-ground-zone">
+          <div class="intro-bubble">Halo semuanya!</div>
+
+          <div id="introRunner" class="intro-runner">
+            <svg class="kerbau-svg" viewBox="0 0 240 240" aria-hidden="true">
+              <!-- Bayangan lantai -->
+              <ellipse
+                class="kb-shadow"
+                cx="120"
+                cy="215"
+                rx="52"
+                ry="11"
+                fill="rgba(0, 0, 0, 0.45)"
+              />
+
+              <g class="kb-figure">
+                <!-- Ekor -->
+                <g class="kb-tail">
+                  <path
+                    d="M84 162 C62 158, 54 176, 65 188"
+                    stroke="#7c2d12"
+                    stroke-width="6"
+                    stroke-linecap="round"
+                    fill="none"
+                  />
+                  <ellipse
+                    cx="64"
+                    cy="190"
+                    rx="7"
+                    ry="5"
+                    transform="rotate(-28 64 190)"
+                    fill="#431407"
+                  />
+                </g>
+
+                <!-- Kaki kiri & kanan -->
+                <g class="kb-leg-left">
+                  <rect
+                    x="94"
+                    y="168"
+                    width="22"
+                    height="36"
+                    rx="10"
+                    fill="#9a3412"
+                    stroke="#431407"
+                    stroke-width="2.5"
+                  />
+                  <rect
+                    x="92"
+                    y="196"
+                    width="26"
+                    height="14"
+                    rx="6"
+                    fill="#431407"
+                  />
+                </g>
+                <g class="kb-leg-right">
+                  <rect
+                    x="124"
+                    y="168"
+                    width="22"
+                    height="36"
+                    rx="10"
+                    fill="#9a3412"
+                    stroke="#431407"
+                    stroke-width="2.5"
+                  />
+                  <rect
+                    x="122"
+                    y="196"
+                    width="26"
+                    height="14"
+                    rx="6"
+                    fill="#431407"
+                  />
+                </g>
+
+                <!-- Badan -->
+                <ellipse
+                  cx="120"
+                  cy="154"
+                  rx="40"
+                  ry="32"
+                  fill="#c2410c"
+                  stroke="#7c2d12"
+                  stroke-width="3"
+                />
+                <ellipse
+                  cx="120"
+                  cy="158"
+                  rx="23"
+                  ry="19"
+                  fill="#fdba74"
+                  opacity="0.88"
+                />
+
+                <!-- Syal -->
+                <path
+                  class="kb-scarf-tail"
+                  d="M100 128 Q82 140 68 152 L79 162 Q94 148 106 136 Z"
+                  fill="#f97316"
+                  stroke="#9a3412"
+                  stroke-width="2"
+                />
+                <path
+                  d="M88 122 Q120 138 152 122 Q154 134 120 142 Q86 134 88 122 Z"
+                  fill="#fbbf24"
+                  stroke="#b45309"
+                  stroke-width="2.2"
+                />
+
+                <!-- Tangan normal (untuk fase melambai) -->
+                <g class="kb-normal-arms">
+                  <path
+                    d="M88 134 Q72 152 76 172"
+                    stroke="#9a3412"
+                    stroke-width="15"
+                    stroke-linecap="round"
+                    fill="none"
+                  />
+                  <circle cx="76" cy="174" r="7.5" fill="#431407" />
+                  <g class="kb-arm-right">
+                    <path
+                      d="M152 134 Q168 152 164 172"
+                      stroke="#9a3412"
+                      stroke-width="15"
+                      stroke-linecap="round"
+                      fill="none"
+                    />
+                    <circle cx="164" cy="174" r="7.5" fill="#431407" />
+                  </g>
+                </g>
+
+                <!-- Tangan menggantung (mencengkeram papan di y=20) -->
+                <g class="kb-hang-arms">
+                  <g class="kb-hang-arm-left">
+                    <path
+                      d="M88 134 Q66 86 80 24"
+                      stroke="#9a3412"
+                      stroke-width="14"
+                      stroke-linecap="round"
+                      fill="none"
+                    />
+                    <ellipse
+                      cx="80"
+                      cy="20"
+                      rx="10"
+                      ry="8"
+                      fill="#431407"
+                      stroke="#29120a"
+                      stroke-width="2"
+                    />
+                  </g>
+                  <g class="kb-hang-arm-right">
+                    <path
+                      d="M152 134 Q174 86 160 24"
+                      stroke="#9a3412"
+                      stroke-width="14"
+                      stroke-linecap="round"
+                      fill="none"
+                    />
+                    <ellipse
+                      cx="160"
+                      cy="20"
+                      rx="10"
+                      ry="8"
+                      fill="#431407"
+                      stroke="#29120a"
+                      stroke-width="2"
+                    />
+                  </g>
+                </g>
+
+                <!-- Kepala -->
+                <g class="kb-head">
+                  <!-- Tanduk -->
+                  <path
+                    d="M86 72 C64 66, 56 44, 70 30 C74 46, 82 56, 94 60 Z"
+                    fill="#fde68a"
+                    stroke="#92400e"
+                    stroke-width="2.5"
+                  />
+                  <path
+                    d="M154 72 C176 66, 184 44, 170 30 C166 46, 158 56, 146 60 Z"
+                    fill="#fde68a"
+                    stroke="#92400e"
+                    stroke-width="2.5"
+                  />
+
+                  <!-- Telinga -->
+                  <ellipse
+                    cx="73"
+                    cy="82"
+                    rx="12"
+                    ry="7"
+                    transform="rotate(-22 73 82)"
+                    fill="#9a3412"
+                    stroke="#431407"
+                    stroke-width="2"
+                  />
+                  <ellipse
+                    cx="167"
+                    cy="82"
+                    rx="12"
+                    ry="7"
+                    transform="rotate(22 167 82)"
+                    fill="#9a3412"
+                    stroke="#431407"
+                    stroke-width="2"
+                  />
+
+                  <!-- Wajah utama -->
+                  <ellipse
+                    cx="120"
+                    cy="92"
+                    rx="44"
+                    ry="38"
+                    fill="#c2410c"
+                    stroke="#7c2d12"
+                    stroke-width="3"
+                  />
+                  <!-- Jambul -->
+                  <path
+                    d="M108 58 Q116 44 122 56 Q128 45 134 59"
+                    fill="#7c2d12"
+                    stroke="#431407"
+                    stroke-width="1.6"
+                    stroke-linejoin="round"
+                  />
+
+                  <!-- Moncong -->
+                  <ellipse
+                    cx="120"
+                    cy="110"
+                    rx="28"
+                    ry="18"
+                    fill="#fde6c4"
+                    stroke="#b45309"
+                    stroke-width="1.5"
+                  />
+                  <ellipse cx="110" cy="107" rx="3.4" ry="4" fill="#431407" />
+                  <ellipse cx="130" cy="107" rx="3.4" ry="4" fill="#431407" />
+                  <!-- Pipi merona -->
+                  <ellipse
+                    cx="88"
+                    cy="99"
+                    rx="6.5"
+                    ry="3.8"
+                    fill="#fb7185"
+                    opacity="0.45"
+                  />
+                  <ellipse
+                    cx="152"
+                    cy="99"
+                    rx="6.5"
+                    ry="3.8"
+                    fill="#fb7185"
+                    opacity="0.45"
+                  />
+
+                  <!-- Mata bahagia -->
+                  <g class="kb-eyes-happy">
+                    <circle cx="102" cy="84" r="6.2" fill="#1c0d07" />
+                    <circle cx="104.2" cy="81.8" r="2.2" fill="#ffffff" />
+                    <circle cx="138" cy="84" r="6.2" fill="#1c0d07" />
+                    <circle cx="140.2" cy="81.8" r="2.2" fill="#ffffff" />
+                  </g>
+
+                  <!-- Mata kaget -->
+                  <g class="kb-eyes-shock">
+                    <circle
+                      cx="102"
+                      cy="84"
+                      r="8"
+                      fill="#ffffff"
+                      stroke="#431407"
+                      stroke-width="2"
+                    />
+                    <circle cx="102" cy="85" r="2.8" fill="#1c0d07" />
+                    <circle
+                      cx="138"
+                      cy="84"
+                      r="8"
+                      fill="#ffffff"
+                      stroke="#431407"
+                      stroke-width="2"
+                    />
+                    <circle cx="138" cy="85" r="2.8" fill="#1c0d07" />
+                  </g>
+
+                  <!-- Mata pusing / bonk -->
+                  <g
+                    class="kb-eyes-bonk"
+                    stroke="#1c0d07"
+                    stroke-width="3.2"
+                    stroke-linecap="round"
+                  >
+                    <path d="M96 78 L108 90" />
+                    <path d="M108 78 L96 90" />
+                    <path d="M132 78 L144 90" />
+                    <path d="M144 78 L132 90" />
+                  </g>
+
+                  <!-- Mulut -->
+                  <path
+                    class="kb-mouth-happy"
+                    d="M111 116 Q120 123 129 116"
+                    stroke="#431407"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    fill="none"
+                  />
+                  <ellipse
+                    class="kb-mouth-o"
+                    cx="120"
+                    cy="118"
+                    rx="6"
+                    ry="5"
+                    fill="#431407"
+                  />
+
+                  <!-- Keringat panik -->
+                  <path
+                    class="kb-sweat"
+                    d="M164 62 Q172 72 164 78 Q156 72 164 62 Z"
+                    fill="#38bdf8"
+                    stroke="#e0f2fe"
+                    stroke-width="1.2"
+                  />
+
+                  <!-- Bintang pusing -->
+                  <g
+                    class="kb-dizzy-stars"
+                    fill="#fde047"
+                    stroke="#f59e0b"
+                    stroke-width="1"
+                  >
+                    <polygon
+                      points="88,44 91,50 97,50 92,54 94,60 88,56 82,60 84,54 79,50 85,50"
+                    />
+                    <polygon
+                      points="120,34 123,40 129,40 124,44 126,50 120,46 114,50 116,44 111,40 117,40"
+                    />
+                    <polygon
+                      points="152,44 155,50 161,50 156,54 158,60 152,56 146,60 148,54 143,50 149,50"
+                    />
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="stage-ring" aria-hidden="true"></div>
+
+          <div class="intro-track" aria-hidden="true">
+            <div class="track-line"></div>
+            <div class="track-dashes"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="intro-progress" aria-hidden="true">
+        <div id="introProgressBar" class="intro-progress-bar"></div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+       MASKOT INTERAKTIF POJOK KANAN BAWAH
+       ===================================================== -->
+    <div id="mascotDock" class="mascot-dock">
+      <div
+        class="mascot-bubble"
+        role="dialog"
+        aria-live="polite"
+        aria-label="Pesan nostalgia"
+      >
+        <button
+          id="bubbleClose"
+          class="bubble-close"
+          type="button"
+          aria-label="Tutup pesan"
+        >
+          &times;
+        </button>
+        <p id="bubbleText" class="bubble-text">Inget ga waktu itu?</p>
+        <div class="bubble-footer">
+          <span class="bubble-from">Maskot Nairiti</span>
+          <button id="bubbleNext" class="bubble-next" type="button">
+            Lagi dong →
+          </button>
+        </div>
+      </div>
+
+      <button
+        id="mascotWidgetBtn"
+        class="mascot-widget-btn"
+        type="button"
+        aria-label="Buka pesan nostalgia"
+      >
+        <span class="widget-ping" aria-hidden="true"></span>
+        <svg class="corner-kerbau-svg" viewBox="0 0 100 100" aria-hidden="true">
+          <path
+            d="M24 38 C8 34, 4 18, 16 10 C18 22, 24 28, 32 30 Z"
+            fill="#fde68a"
+            stroke="#92400e"
+            stroke-width="2"
+          />
+          <path
+            d="M76 38 C92 34, 96 18, 84 10 C82 22, 76 28, 68 30 Z"
+            fill="#fde68a"
+            stroke="#92400e"
+            stroke-width="2"
+          />
+          <ellipse
+            cx="50"
+            cy="54"
+            rx="30"
+            ry="26"
+            fill="#c2410c"
+            stroke="#7c2d12"
+            stroke-width="2.5"
+          />
+          <ellipse cx="50" cy="64" rx="20" ry="13" fill="#fde6c4" />
+          <circle cx="38" cy="48" r="4.5" fill="#1c0d07" />
+          <circle cx="39.5" cy="46.5" r="1.5" fill="#fff" />
+          <circle cx="62" cy="48" r="4.5" fill="#1c0d07" />
+          <circle cx="63.5" cy="46.5" r="1.5" fill="#fff" />
+          <ellipse cx="42" cy="61" rx="2.8" ry="3.2" fill="#431407" />
+          <ellipse cx="58" cy="61" rx="2.8" ry="3.2" fill="#431407" />
+          <path
+            d="M44 68 Q50 73 56 68"
+            stroke="#431407"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            fill="none"
+          />
+        </svg>
+      </button>
+      <span class="widget-tooltip">Klik aku!</span>
+    </div>
+
+    <!-- Navigasi Titik Samping -->
+    <nav class="side-dots" aria-label="Navigasi bagian">
+      <a
+        href="#beranda"
+        class="dot active"
+        data-section="beranda"
+        aria-label="Beranda"
+      ></a>
+      <a
+        href="#anggota"
+        class="dot"
+        data-section="anggota"
+        aria-label="Anggota Keluarga"
+      ></a>
+      <a
+        href="#kenangan"
+        class="dot"
+        data-section="kenangan"
+        aria-label="Album Kenangan"
+      ></a>
+      <a
+        href="#penutup"
+        class="dot"
+        data-section="penutup"
+        aria-label="Penutup"
+      ></a>
+    </nav>
+
+    <!-- =====================================================
+       SLIDE 1: HERO / BERANDA
+       ===================================================== -->
+    <header id="beranda" class="hero">
+      <img
+        id="heroImg"
+        class="hero-bg"
+        alt="Foto bersama keluarga Nairiti Grha"
+      />
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="eyebrow">Album Keluarga Digital</span>
+        <h1 class="hero-title">Nairiti Grha</h1>
+        <p class="hero-subtitle">
+          “Enam belas kepala, jutaan tawa, dan ribuan cerita yang nggak akan
+          pernah lekang oleh waktu.”
+        </p>
+        <a href="#anggota" class="cta-btn">Kenali Anggota ↓</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- =====================================================
+         SLIDE 2: ANGGOTA KELUARGA
+         ===================================================== -->
+      <section id="anggota" class="section members-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Karakter Nairiti Grha</span>
+            <h2 class="section-title">Pilih Anggota Keluarga</h2>
+            <p class="section-desc">
+              Arahkan kursor, geser ke samping, lalu klik salah satu kartu untuk
+              membuka profil lengkapnya.
+            </p>
+          </div>
+
+          <div id="selectionStage" class="selection-stage">
+            <div class="carousel-wrapper">
+              <button
+                id="prevMember"
+                class="nav-arrow"
+                type="button"
+                aria-label="Geser ke kiri"
+              >
+                &#8249;
+              </button>
+              <div
+                id="memberTrack"
+                class="member-track"
+                role="listbox"
+                aria-label="Daftar anggota keluarga"
+              ></div>
+              <button
+                id="nextMember"
+                class="nav-arrow"
+                type="button"
+                aria-label="Geser ke kanan"
+              >
+                &#8250;
+              </button>
+            </div>
+
+            <div id="detailEmpty" class="roster-hint">
+              <span class="pulse-dot"></span>
+              <span
+                >Klik salah satu kartu di atas untuk melihat cerita &amp; fakta
+                uniknya</span
+              >
+            </div>
+
+            <!-- Overlay Detail Anggota -->
+            <div
+              id="characterDetail"
+              class="character-detail is-hidden"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="detailName"
+            >
+              <div class="detail-aura" aria-hidden="true"></div>
+
+              <div class="detail-topbar">
+                <div class="detail-status">
+                  <span class="status-dot"></span>
+                  <span>Profil Anggota</span>
+                </div>
+                <div class="detail-actions">
+                  <button
+                    id="detailPrevBtn"
+                    class="mini-nav-btn"
+                    type="button"
+                    aria-label="Anggota sebelumnya"
+                  >
+                    &#8249;
+                  </button>
+                  <button
+                    id="detailNextBtn"
+                    class="mini-nav-btn"
+                    type="button"
+                    aria-label="Anggota berikutnya"
+                  >
+                    &#8250;
+                  </button>
+                  <button
+                    id="closeDetail"
+                    class="close-detail"
+                    type="button"
+                    aria-label="Tutup profil"
+                  >
+                    &times;
+                  </button>
+                </div>
+              </div>
+
+              <div class="detail-grid">
+                <div class="detail-portrait">
+                  <span class="hud-corner tl"></span>
+                  <span class="hud-corner tr"></span>
+                  <span class="hud-corner bl"></span>
+                  <span class="hud-corner br"></span>
+                  <img id="detailImg" alt="Foto profil anggota" />
+                  <div class="portrait-glow"></div>
+                  <span id="detailRole" class="portrait-index"
+                    >Nairiti Grha • #01</span
+                  >
+                </div>
+
+                <div class="detail-body">
+                  <h3 id="detailName" class="detail-name">Nama Anggota</h3>
+                  <p id="detailAlias" class="detail-alias">(Julukan)</p>
+
+                  <div class="info-columns">
+                    <div class="info-box">
+                      <h4>Tentang Dia</h4>
+                      <p id="detailDesc"></p>
+                    </div>
+                    <div class="info-box">
+                      <h4>Fakta Unik</h4>
+                      <ul id="detailFacts" class="facts-list"></ul>
+                    </div>
+                  </div>
+
+                  <div class="mini-roster-wrap">
+                    <span class="mini-roster-label">Ganti Cepat:</span>
+                    <div id="miniRoster" class="mini-roster"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+         SLIDE 3: ALBUM KENANGAN
+         ===================================================== -->
+      <section id="kenangan" class="section memories-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Galeri Momen</span>
+            <h2 class="section-title">Album Kenangan</h2>
+            <p class="section-desc">
+              Klik tumpukan foto atau gunakan tombol navigasi untuk membalik
+              halaman cerita kita.
+            </p>
+          </div>
+
+          <div class="memories-grid">
+            <div class="stack-column">
+              <div
+                id="photoStack"
+                class="photo-stack"
+                tabindex="0"
+                role="button"
+                aria-label="Lihat foto kenangan berikutnya"
+              ></div>
+              <div class="stack-controls">
+                <button id="prevMemory" class="pill-btn" type="button">
+                  ← Sebelumnya
+                </button>
+                <span id="stackCounter" class="stack-counter">1 / 16</span>
+                <button id="nextMemory" class="pill-btn" type="button">
+                  Berikutnya →
+                </button>
+              </div>
+            </div>
+
+            <article id="memoryInfo" class="memory-info">
+              <div class="memory-top">
+                <span id="memoryIndex" class="memory-badge">01 / 16</span>
+                <span id="memoryMeta" class="memory-meta">Nairiti Grha</span>
+              </div>
+              <h3 id="memoryTitle" class="memory-title">Awal-Awal</h3>
+              <p id="memoryDesc" class="memory-desc"></p>
+              <p class="memory-hint">
+                💡 Tips: Klik langsung kartu foto untuk lanjut ke kenangan
+                berikutnya.
+              </p>
+            </article>
+          </div>
+
+          <div class="video-teaser-note">
+            <span class="teaser-dot"></span>
+            <span class="teaser-icon" aria-hidden="true">🎬</span>
+            <span class="teaser-text"
+              >Video Kompilasi Kenangan — Segera Menyusul</span
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================
+       PENUTUP
+       ===================================================== -->
+    <footer id="penutup" class="closing-section">
+      <div class="container closing-inner">
+        <div class="divider-ornament" aria-hidden="true">
+          <span></span>
+          <div class="diamond"></div>
+          <span></span>
+        </div>
+        <p class="closing-family">Keluarga Besar Nairiti Grha</p>
+        <h2 class="closing-title">
+          Terima Kasih Telah Menjadi Bagian dari Cerita Ini
+        </h2>
+        <p class="closing-note">
+          Semoga apa pun jalan yang kita ambil nanti, rumah ini selalu punya
+          tempat hangat untuk kembali pulang.
+        </p>
+      </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+  </body>
+</html>
